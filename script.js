@@ -637,6 +637,8 @@ function startApp() {
 
   subscribeToChanges();
   loadAll();
+  // Fallback: refresh every 15 seconds so both screens stay in sync
+  setInterval(loadAll, 15000);
 }
 
 spawnStars();
