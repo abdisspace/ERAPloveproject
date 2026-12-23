@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Love project for us</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true"></div>
+
+<!-- Login -->
+<section id="auth-view" class="auth-view" hidden>
+  <div class="panel auth-card">
+    <h1>Love project for us</h1>
+    <p class="muted">Sign in to see your goals together.</p>
+    <form id="auth-form" class="auth-form">
+      <label>Email <input type="email" name="email" required autocomplete="email"></label>
+      <label>Password <input type="password" name="password" required minlength="6" autocomplete="current-password"></label>
+      <p id="auth-error" class="auth-error" hidden></p>
+      <div class="actions">
+        <button type="submit" class="btn">Sign in</button>
+        <button type="button" class="btn ghost" id="signup-btn">Create account</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<div id="app" hidden>
+
+<header class="masthead">
+  <div class="topbar">
+    <button class="btn ghost" id="signout-btn" type="button">Sign out</button>
+  </div>
+  <h1>Love project for us</h1>
+  <p class="note" id="sweet-note"></p>
+  <nav class="tabs" aria-label="Sections">
+    <button class="tab is-active" data-view="dashboard">Dashboard</button>
+    <button class="tab" data-view="goals">Goals</button>
+    <button class="tab" data-view="albums">Albums</button>
+    <button class="tab" data-view="evaluation">Evaluation</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- Dashboard -->
+  <section id="view-dashboard" class="view is-active">
+
+    <div class="dash-block">
+      <h2 class="block-title">Short term</h2>
+      <div class="stats">
+        <button class="stat" data-term="short" data-filter="all" type="button">
+          <span class="stat-num" id="short-total">0</span><span class="stat-label">goals</span>
+        </button>
+        <button class="stat" data-term="short" data-filter="done" type="button">
+          <span class="stat-num" id="short-done">0</span><span class="stat-label">done</span>
+        </button>
+        <button class="stat" data-term="short" data-filter="open" type="button">
+          <span class="stat-num" id="short-progress">0%</span><span class="stat-label">complete</span>
+        </button>
+      </div>
+      <div id="stat-panel-short" class="panel stat-panel" hidden>
+        <div class="stat-panel-head">
+          <h2 id="stat-title-short"></h2>
+          <button class="btn ghost stat-close" data-term="short" type="button">Close</button>
+        </div>
+        <ul id="stat-list-short" class="goal-list"></ul>
+      </div>
+      <div class="dash-grid">
+        <div class="panel"><h2>Progress</h2><div id="short-bar"></div></div>
+        <div class="panel"><h2>Up next</h2><ul id="short-upcoming" class="plain"></ul></div>
+        <div class="panel span-2"><h2>By category</h2><div id="short-breakdown"></div></div>
+      </div>
+    </div>
+
+    <div class="dash-block">
+      <h2 class="block-title">Long term</h2>
+      <div class="stats">
+        <button class="stat" data-term="long" data-filter="all" type="button">
+          <span class="stat-num" id="long-total">0</span><span class="stat-label">goals</span>
+        </button>
+        <button class="stat" data-term="long" data-filter="done" type="button">
+          <span class="stat-num" id="long-done">0</span><span class="stat-label">done</span>
+        </button>
+        <button class="stat" data-term="long" data-filter="open" type="button">
+          <span class="stat-num" id="long-progress">0%</span><span class="stat-label">complete</span>
+        </button>
+      </div>
+      <div id="stat-panel-long" class="panel stat-panel" hidden>
+        <div class="stat-panel-head">
+          <h2 id="stat-title-long"></h2>
+          <button class="btn ghost stat-close" data-term="long" type="button">Close</button>
+        </div>
+        <ul id="stat-list-long" class="goal-list"></ul>
+      </div>
+      <div class="dash-grid">
+        <div class="panel"><h2>Progress</h2><div id="long-bar"></div></div>
+        <div class="panel"><h2>Up next</h2><ul id="long-upcoming" class="plain"></ul></div>
+        <div class="panel span-2"><h2>By area</h2><div id="long-breakdown"></div></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Goals -->
+  <section id="view-goals" class="view">
+    <div class="segmented" role="tablist">
+      <button class="seg is-active" data-term="short" role="tab">Short term</button>
+      <button class="seg" data-term="long" role="tab">Long term</button>
+    </div>
+
+    <form id="goal-form" class="panel form" data-term="short">
+      <h2 id="form-title">Add a goal</h2>
+      <input type="hidden" name="goalId">
+      <label>Goal <input name="title" required></label>
+      <label>Term
+        <select name="term">
+          <option value="short">Short term</option>
+          <option value="long">Long term</option>
+        </select>
+      </label>
+      <label class="only-short">Who <select name="who"></select></label>
+      <label class="only-short">Category <select name="category"></select></label>
+      <label class="only-long">Area <select name="area"></select></label>
+      <label>Due or target date <input type="date" name="due"></label>
+      <label>Status <select name="status"></select></label>
+      <label class="wide">Notes <textarea name="notes" rows="2"></textarea></label>
+      <div class="actions">
+        <button type="submit" class="btn">Save goal</button>
+        <button type="button" class="btn ghost" id="cancel-edit" hidden>Cancel</button>
+      </div>
+    </form>
+
+    <ul id="goal-list" class="goal-list"></ul>
+  </section>
+
+  <!-- Albums -->
+  <section id="view-albums" class="view">
+    <div id="album-list-wrap">
+      <form id="album-form" class="panel form">
+        <label>Album name <input name="name" placeholder="Bali 2026, Our first movie night" required></label>
+        <label>Date <input type="date" name="date"></label>
+        <button class="btn" type="submit">Create album</button>
+      </form>
+      <div id="album-grid" class="album-grid"></div>
+    </div>
+
+    <div id="album-detail" hidden>
+      <div class="detail-head">
+        <button class="btn ghost" id="back-albums" type="button">Back to albums</button>
+        <h2 id="album-name"></h2>
+        <label class="btn">
+          Add photos
+          <input type="file" id="photo-input" accept="image/*" multiple hidden>
+        </label>
+      </div>
+      <p class="muted" id="album-meta"></p>
+      <div id="photo-grid" class="photo-grid"></div>
+    </div>
+  </section>
+
+  <!-- Evaluation -->
+  <section id="view-evaluation" class="view">
+    <form id="eval-form" class="panel form">
+      <h2>Add an entry</h2>
+      <label class="wide">Issue <textarea name="issue" rows="2" required></textarea></label>
+      <label class="wide">Lesson <textarea name="lesson" rows="2"></textarea></label>
+      <label class="wide">Improvement area <textarea name="improvement" rows="2"></textarea></label>
+      <label>Who <select name="who"></select></label>
+      <label>Status <select name="status"></select></label>
+      <div class="actions"><button type="submit" class="btn">Save entry</button></div>
+    </form>
+
+    <div class="panel eval-section">
+      <h2>Entries</h2>
+      <ul id="eval-list" class="goal-list"></ul>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<dialog id="lightbox">
+  <img id="lightbox-img" alt="">
+  <div class="lb-actions">
+    <button class="btn ghost" id="lb-delete" type="button">Delete photo</button>
+    <button class="btn" id="lb-close" type="button">Close</button>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
